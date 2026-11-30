@@ -92,6 +92,37 @@ class World {
   /// Flag to prevent recursive flushing during command execution.
   /// Following Bevy's design of re-entrancy guards.
   bool _isFlushing = false;
+
+  /// Reusable [ComponentQuery] templates for the convenience query APIs.
+  ///
+  /// `world.query<T>()` and its siblings used to allocate a fresh query, mask,
+  /// plan map and scratch list on every call. The query object is stateless from
+  /// the caller's perspective (iterables hold archetypes, not the query), so a
+  /// world-scoped template per component-id set is safe to share.
+  final Map<int, ComponentQuery> _queryTemplates = <int, ComponentQuery>{};
+
+  @internal
+  ComponentQuery reusableQuery({required Iterable<ComponentId> required}) {
+    var key = 0;
+    var shift = 0;
+    var count = 0;
+    for (final id in required) {
+      key |= (id.value & 0xFF) << shift;
+      shift += 8;
+      count++;
+    }
+    // Length disambiguates a trailing zero ComponentId from a shorter query.
+    key |= count << 56;
+    final cached = _queryTemplates[key];
+    if (cached != null) return cached;
+    final query = ComponentQuery(world: this, required: required);
+    _queryTemplates[key] = query;
+    return query;
+  }
+
+  @internal
+  void clearQueryTemplates() => _queryTemplates.clear();
+
   WorldCommands get commands => WorldCommands(queue: commandQueue);
 
   bool get isFlushing => _isFlushing;

@@ -102,8 +102,7 @@ extension WorldQueryX on World {
   /// }
   /// ```
   Iterable<(WorldEntity, T)> query<T extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [components.getComponentId<T>()],
     );
     return query.iter1<T>();
@@ -132,8 +131,7 @@ extension WorldQueryX on World {
   /// ```
   Iterable<(WorldEntity, T1, T2)>
   query2<T1 extends Component, T2 extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -150,8 +148,7 @@ extension WorldQueryX on World {
   /// up-to-date results.
   Iterable<(WorldEntity, T1, T2, T3)>
   query3<T1 extends Component, T2 extends Component, T3 extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -173,8 +170,7 @@ extension WorldQueryX on World {
     T3 extends Component,
     T4 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -198,8 +194,7 @@ extension WorldQueryX on World {
     T4 extends Component,
     T5 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -225,8 +220,7 @@ extension WorldQueryX on World {
     T5 extends Component,
     T6 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -262,8 +256,7 @@ extension WorldQueryX on World {
   /// ```
   Iterable<(WorldEntityExtension, TExt)>
   queryExt<TComp extends Component, TExt>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [components.getComponentId<TComp>()],
     );
     return query.iterExt1<TComp, TExt>();
@@ -290,8 +283,7 @@ extension WorldQueryX on World {
   /// ```
   Iterable<(WorldEntityExtension, TExt, Text)>
   queryExt2<TComp extends Component, TExt, T2Comp extends Component, Text>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -325,8 +317,7 @@ extension WorldQueryX on World {
     T2Comp extends Component,
     T2Ext
   >(ExtensionPredicate<TExt> predicate) {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -362,8 +353,7 @@ extension WorldQueryX on World {
     T3Comp extends Component,
     T3Ext
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -402,8 +392,7 @@ extension WorldQueryX on World {
     T4Comp extends Component,
     T4Ext
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -438,8 +427,7 @@ extension WorldQueryX on World {
     TComp extends Component,
     TExt
   >(ExtensionPredicate<TExt> predicate) {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [components.getComponentId<TComp>()],
     );
     return query.iterExt1Where<TComp, TExt>(predicate);
@@ -468,8 +456,7 @@ extension WorldQueryX on World {
   /// }
   /// ```
   Iterable<(WorldEntityMut, T)> queryMut<T extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [components.getComponentId<T>()],
     );
     return query.iterMut1<T>();
@@ -493,8 +480,7 @@ extension WorldQueryX on World {
   /// ```
   Iterable<(WorldEntityMut, T1, T2)>
   queryMut2<T1 extends Component, T2 extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -516,8 +502,7 @@ extension WorldQueryX on World {
     T2 extends Component,
     T3 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -541,8 +526,7 @@ extension WorldQueryX on World {
     T3 extends Component,
     T4 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -563,8 +547,7 @@ extension WorldQueryX on World {
     T2Comp extends Component,
     T2Ext
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -579,8 +562,7 @@ extension WorldQueryX on World {
   /// index-based loops without per-row wrapper records.
   Iterable<RawQueryChunk2<TExt, T2Ext>>
   queryRaw2<TComp extends Component, TExt, T2Comp extends Component, T2Ext>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -598,8 +580,7 @@ extension WorldQueryX on World {
     T3Comp extends Component,
     T3Ext
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -620,8 +601,7 @@ extension WorldQueryX on World {
     T4Comp extends Component,
     T4Ext
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<TComp>(),
         components.getComponentId<T2Comp>(),
@@ -635,8 +615,7 @@ extension WorldQueryX on World {
 
   /// Count matching entities for one component without materializing entities.
   int queryCount<TComp extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [components.getComponentId<TComp>()],
     );
     return query.count();
@@ -644,8 +623,7 @@ extension WorldQueryX on World {
 
   /// Count matching entities for two components without materializing entities.
   int queryCount2<T1 extends Component, T2 extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -660,8 +638,7 @@ extension WorldQueryX on World {
     T2 extends Component,
     T3 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -678,8 +655,7 @@ extension WorldQueryX on World {
     T3 extends Component,
     T4 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -692,8 +668,7 @@ extension WorldQueryX on World {
 
   /// Fast existence check for one component without materializing entities.
   bool queryAny<TComp extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [components.getComponentId<TComp>()],
     );
     return query.any();
@@ -701,8 +676,7 @@ extension WorldQueryX on World {
 
   /// Fast existence check for two components without materializing entities.
   bool queryAny2<T1 extends Component, T2 extends Component>() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -717,8 +691,7 @@ extension WorldQueryX on World {
     T2 extends Component,
     T3 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
@@ -735,8 +708,7 @@ extension WorldQueryX on World {
     T3 extends Component,
     T4 extends Component
   >() {
-    final query = ComponentQuery(
-      world: this,
+    final query = reusableQuery(
       required: [
         components.getComponentId<T1>(),
         components.getComponentId<T2>(),
