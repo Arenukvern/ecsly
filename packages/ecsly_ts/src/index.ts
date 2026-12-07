@@ -30,7 +30,9 @@ export {
 } from "./entity.js";
 export {
   QueryCache,
+  queryForEach,
   queryIter,
+  typedColumn,
   type QueryResult,
 } from "./query.js";
 export {

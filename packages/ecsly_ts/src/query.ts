@@ -1,5 +1,6 @@
 import { type Archetype, type ArchetypeStorage, ComponentMask } from "./archetype.js";
-import type { ComponentDef } from "./component.js";
+import type { TypedComponentColumn } from "./columns.js";
+import type { ComponentDef, ComponentFields, TypedComponentDef } from "./component.js";
 import type { Entity } from "./entity.js";
 
 export interface QueryResult {
@@ -29,6 +30,31 @@ export class QueryCache {
 
     return { archetypes, componentIds };
   }
+}
+
+/**
+ * Zero-allocation row iteration for hot loops (particles, bullets, cells).
+ * Unlike `queryIter`, no tuple is built per entity; cache the SoA columns
+ * per archetype inside `fn`'s closure setup and read `getFieldArray` directly.
+ */
+export function queryForEach(
+  result: QueryResult,
+  fn: (entity: Entity, row: number, archetype: Archetype) => void,
+): void {
+  for (const archetype of result.archetypes) {
+    const entities = archetype.getEntities();
+    for (let row = 0; row < archetype.length; row++) {
+      fn(entities[row]!, row, archetype);
+    }
+  }
+}
+
+/** Typed SoA column of an archetype, or undefined when the component is a tag. */
+export function typedColumn<T extends ComponentFields>(
+  archetype: Archetype,
+  def: TypedComponentDef<T>,
+): TypedComponentColumn<T> | undefined {
+  return archetype.getColumn(def.id) as TypedComponentColumn<T> | undefined;
 }
 
 export function* queryIter(
