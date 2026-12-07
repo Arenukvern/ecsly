@@ -37,17 +37,18 @@ shape, and `steward probe --profile quick --json` for the quick-safe smoke.
 Treat those as stewardship checks, not runtime package proof.
 
 **Q: How does agent auto-approval work?**
-A: Add the `agent-auto-approve` label to a trusted same-repo `codex/`,
-`release-please--`, or `changesets/` PR. The dart_changesets version PR gets
+A: Add the `agent-auto-approve` label to a trusted same-repo `codex/` or
+`changesets/` PR. The dart_changesets version PR gets
 the label from `.github/workflows/version-pr-finish.yml` on its own. After `Release validation` passes,
 `.github/workflows/agent-auto-approve.yml` uses the `AUTO_APPROVE_TOKEN`
 repository secret to approve eligible PRs from `Arenukvern` or
 `github-actions[bot]`. The token must belong to a separate machine user with
 write access; GitHub does not allow authors to approve their own PRs.
 
-**Q: What token lets Release Please publish tags?**
-A: `RELEASE_PLEASE_TOKEN` is a repository secret containing a GitHub token with
-`repo` and `workflow` scopes. Release Please uses it instead of the default
+**Q: What token lets dart_changesets publish tags?**
+A: `RELEASE_PLEASE_TOKEN` (the release-train PAT; the secret kept its
+historical name) is a repository secret containing a GitHub token with `repo`
+and `workflow` scopes. dart_changesets uses it instead of the default
 `GITHUB_TOKEN` so component tags can trigger the downstream pub.dev publish
 workflow. Verify it with `gh secret list --repo Arenukvern/ecsly`.
 

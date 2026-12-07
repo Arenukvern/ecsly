@@ -43,5 +43,5 @@ truth.
   `ecsly_flutter`, app workflows in `ecsly_app`, code generation in
   `ecsly_codegen`.
 - Each publishable package keeps its README, DX FAQ, DESIGN FAQ, tests, and
-  examples next to its code, and is released independently by Release Please
+  examples next to its code, and is released independently by dart_changesets
   under `<package>-v<version>` tags.

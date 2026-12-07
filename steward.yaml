@@ -45,9 +45,8 @@ stewardship:
     action_contract: actions
   release:
     changelog: per-package CHANGELOG.md files under core_packages/
-    automation: release-please-config.json
-    manifest: .release-please-manifest.json
-    publish_workflow: .github/workflows/pub-publish.yml
+    automation: changesets.yaml
+    publish_workflow: .github/workflows/dart_changesets_publish.yml
     artifact_provenance: required
   review_handoff:
     moe_required_for_architecture: true
@@ -73,8 +72,8 @@ docs:
   "Hosted docs overview": docs/index.mdx
   "Working agreement": AGENTS.md
   "Architecture": ARCHITECTURE.md
-  "Release Please config": release-please-config.json
-  "Release manifest": .release-please-manifest.json
+  "Release train config": changesets.yaml
+  "Pending release intents": .changesets/README.md
   "Agent approval workflow": .github/workflows/agent-auto-approve.yml
   "Core package README": core_packages/ecsly/README.md
   "Core DX FAQ": core_packages/ecsly/DX_FAQ.md

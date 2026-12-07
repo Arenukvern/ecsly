@@ -1,11 +1,14 @@
 # Release Automation
 
-This repo uses Release Please for independent Dart package releases.
+This repo uses [dart_changesets](https://github.com/Arenukvern/dart_changesets)
+for independent Dart package releases.
 
 Release configuration lives in:
 
-- `release-please-config.json`
-- `.release-please-manifest.json`
+- `changesets.yaml` (package discovery, dependent bumps, tag format)
+- `.changesets/` (pending release intent files)
+- `.github/workflows/dart_changesets.yml` (version PR and tagging)
+- `.github/workflows/dart_changesets_publish.yml` (per-tag publish)
 - `.github/workflows/agent-auto-approve.yml`
 
 Release tags use `<package>-v<version>`:
@@ -29,8 +32,9 @@ just publish-tag-dry-run ecsly_flutter-v0.1.0-dev.5
 Automated tag publishing requires two hosted settings:
 
 1. `RELEASE_PLEASE_TOKEN` must be configured as a write-capable repository
-   secret. Release Please must not fall back to `GITHUB_TOKEN`, because tags
-   created with the default token may not start the downstream publish workflow.
+   secret (historical name; it is the release-train PAT). The train must not
+   fall back to `GITHUB_TOKEN`, because tags created with the default token may
+   not start the downstream publish workflow.
 2. Each package must enable pub.dev GitHub Actions publishing for repository
    `Arenukvern/ecsly`, tag pattern `<package>-v{{version}}`, push events, and
    the required GitHub Actions environment `pub.dev`.
@@ -53,8 +57,8 @@ Do not print the token in logs. The secret value lives only in GitHub Actions;
 the repo records the required secret name, scopes, and verification command.
 
 Bootstrap matters: pub.dev automated publishing only works after the first
-version of a package exists. All six current packages are published and have
-GitHub Actions publishing configured (`ecsly_serialization` and
+version of a package exists. The current publishable packages are published and
+have GitHub Actions publishing configured (`ecsly_serialization` and
 `ecsly_replay` were bootstrapped manually on 2026-11-07). For any FUTURE
 package, bootstrap once from its release tag, then enable automated
 publishing on its pub.dev admin page:
@@ -68,7 +72,7 @@ cd <package-dir> && dart pub publish --force   # flutter pub publish for Flutter
 Recovery: a tag publish that failed in CI can be re-driven without re-tagging:
 
 ```sh
-gh workflow run pub-publish.yml --ref <package>-v<version> \
+gh workflow run dart_changesets_publish.yml --ref <package>-v<version> \
   -f tag=<package>-v<version> -f execute=true
 ```
 
@@ -77,9 +81,9 @@ OIDC token's `ref_type` to be `tag` even for `workflow_dispatch` runs, and a
 dispatch against `main` carries `ref_type: branch`, which pub.dev rejects. The
 tag ref also guarantees the checked-out pubspec versions match the tag, which
 the preflight enforces. pub.dev must allow `workflow_dispatch` publishing for
-that package — it is enabled for all six.
+that package.
 
-The release helper keeps the same package order for automation, uses
+The release helper keeps a stable package order for automation, uses
 `flutter pub publish` for `ecsly_flutter`, checks package changelog entries, and
 waits for internal hosted dependencies before publishing dependent packages.
 
@@ -92,9 +96,8 @@ train PAT so Release validation re-runs green, and applies the
 `agent-auto-approve` label. Maintainers can run the same sync locally:
 
 ```sh
-just sync-release-pubspecs
-just check-release-pubspecs
 just sync-benchmarks
+just check-docs-sync
 ```
 
 Agent auto-approval is label-gated. Configure `AUTO_APPROVE_TOKEN` with a

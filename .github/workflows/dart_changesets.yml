@@ -1,7 +1,7 @@
 # dart_changesets release train (engine: Arenukvern/dart_changesets).
 # The action assembles the version PR from pending intent files and, on the
 # version-PR merge, pushes one tag per release and dispatches the per-tag
-# publish runs. Replaces the release-please package train.
+# publish runs.
 name: dart_changesets
 
 on:
@@ -32,7 +32,7 @@ jobs:
           # `publish.yml` does not exist here).
           publish-workflow: dart_changesets_publish.yml
           # PAT tag pushes fire the publish workflow (pub.dev authorizes push
-          # events only); reuses the release-please-era secret.
+          # events only); this is the release-train PAT secret.
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

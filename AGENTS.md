@@ -92,8 +92,7 @@ cd core_packages/ecsly_flutter && flutter test
 ## Release Automation
 
 This repo releases independent Dart packages via
-[dart_changesets](https://github.com/Arenukvern/dart_changesets) (migrated
-from Release Please, 2026-11-21):
+[dart_changesets](https://github.com/Arenukvern/dart_changesets):
 
 - Intent files: `.changesets/*.md` (frontmatter: `'ecsly': minor` + changelog
   prose); dependents cascade automatically via the package graph.

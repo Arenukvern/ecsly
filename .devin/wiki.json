@@ -211,7 +211,7 @@
     },
     {
       "title": "Release Pipeline and Publishing",
-      "purpose": "Covers the full release automation: `Release Please` config (`release-please-config.json`, `.release-please-manifest.json`), tagging convention (`<package>-v<version>`), `sync_release_pubspec_versions.dart` version drift correction, `pub_package.dart` publish helper, bootstrap order for inter-package dependencies, OIDC pub.dev authentication, and the `agent-auto-approve` workflow.",
+      "purpose": "Covers the full release automation: `dart_changesets` config (`changesets.yaml`, `.changesets/` intent files), the version PR and per-tag publish workflows, tagging convention (`<package>-v<version>`), `pub_package.dart` publish helper, bootstrap order for inter-package dependencies, OIDC pub.dev authentication, and the `agent-auto-approve` workflow.",
       "parent": "Developer Tooling and Repository Governance",
       "page_notes": [
         {

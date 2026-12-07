@@ -1,10 +1,8 @@
 # Finishes the machine-generated version PR from the dart_changesets train
 # (head branch `changesets/version-packages`): syncs docs metadata, strips
 # generated changelog whitespace, and labels the PR for agent auto-approval.
-# Restores the release-please-era fix-up loop (release-pr-sync-pubspecs.yml,
-# removed in the dart_changesets migration) for the new train. Without it,
-# every version PR fails Release validation on docs.json version drift and
-# changelog whitespace the generator itself writes.
+# Without it, every version PR fails Release validation on docs.json version
+# drift and changelog whitespace the generator itself writes.
 name: Version PR finish
 
 on:
@@ -83,7 +81,7 @@ jobs:
               "https://x-access-token:${PUSH_TOKEN}@github.com/${{ github.repository }}.git" \
               "HEAD:${{ github.head_ref }}"
           else
-            echo "RELEASE_PLEASE_TOKEN not set; pushing with GITHUB_TOKEN"
+            echo "release-train PAT (RELEASE_PLEASE_TOKEN) not set; pushing with GITHUB_TOKEN"
             echo "(!) this push will not re-trigger Release validation"
             git push origin "HEAD:${{ github.head_ref }}"
           fi

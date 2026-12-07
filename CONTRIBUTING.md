@@ -66,8 +66,9 @@ Use conventional commit-style PR titles when possible:
 - `chore: update ...`
 
 Update docs when behavior, setup, package metadata, or release workflow changes.
-For user-facing changes, Release Please will turn conventional commits into
-package changelog entries.
+For user-facing changes, add a release intent under `.changesets/` (for
+example with `dart run dart_changesets add`); dart_changesets turns it into
+package version bumps and changelog entries.
 
 ## Contributor Credit
 

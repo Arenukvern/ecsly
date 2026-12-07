@@ -53,11 +53,10 @@ jobs:
           failures << "missing agent-auto-approve label" unless labels.include?("agent-auto-approve")
           allowed_branch =
             pr["headRefName"].start_with?("codex/") ||
-            pr["headRefName"].start_with?("release-please--") ||
             pr["headRefName"].start_with?("changesets/")
           allowed_author = ["Arenukvern", "github-actions[bot]"].include?(pr.dig("author", "login"))
 
-          failures << "head branch must use codex/ or release-please-- prefix" unless allowed_branch
+          failures << "head branch must use codex/ or changesets/ prefix" unless allowed_branch
           failures << "author must be Arenukvern or github-actions[bot]" unless allowed_author
           failures << "head repo owner must be Arenukvern" unless pr.dig("headRepositoryOwner", "login") == "Arenukvern"
           failures << "validate check is not successful" unless validate && validate["conclusion"] == "SUCCESS"

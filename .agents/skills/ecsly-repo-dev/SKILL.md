@@ -69,9 +69,9 @@ Docs obligations that ride along with code changes:
 
 ## Releases (outline — details in references/release.md)
 
-Release Please automates versions/changelogs per package (per-package `CHANGELOG.md`,
-`release-please-config.json`, `.release-please-manifest.json`); pubspecs are synced from
-the manifest (`just sync-release-pubspecs` / `--check`); publish preflight runs
+dart_changesets automates versions/changelogs per package (per-package `CHANGELOG.md`,
+`.changesets/` intent files, `changesets.yaml`); the version PR is assembled from the
+intents and finished by `.github/workflows/version-pr-finish.yml`; publish preflight runs
 `dart tool/release/pub_package.dart` (`just publish-dry-run`), and actual tag publishing
 is CI or explicitly supervised (`just publish-tag-execute <tag>`). Artifact provenance is
 **required** by the Steward contract. Read [references/release.md](references/release.md)
@@ -90,5 +90,5 @@ before touching release automation, tokens, or the publish workflow.
 - Core `ecsly` stays pure Dart: no Flutter dependency, no assumptions about paths outside
   the repo, no host-app concerns pushed into the runtime.
 - Agent/auto-approval mechanics (`agent-auto-approve` label, `AUTO_APPROVE_TOKEN`,
-  `RELEASE_PLEASE_TOKEN`) are documented in `docs/DX_FAQ.mdx` — consult it rather than
-  guessing at CI behavior.
+  the release-train PAT secret) are documented in `docs/DX_FAQ.mdx` — consult it rather
+  than guessing at CI behavior.
