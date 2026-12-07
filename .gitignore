@@ -14,7 +14,7 @@ pubspec.lock
 **/build/
 **/coverage/
 **/doc/api/
-
+**/node_modules/
 # IDE-local project state
 .idea/
 *.iml

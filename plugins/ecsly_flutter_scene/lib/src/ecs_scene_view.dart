@@ -81,7 +81,12 @@ class EcsSceneView extends StatefulWidget {
     this.claimDragForPaint = false,
     this.warmUp = false,
     this.frameCapture,
+    this.onSceneReady,
   });
+
+  /// Called once the live [Scene] and its camera are ready. Hosts can use
+  /// this to register a renderer-backed [SceneAdapter].
+  final void Function(Scene scene, Camera camera)? onSceneReady;
 
   /// Pre-compile the view's shaders before reveal (flutter_scene
   /// [SceneView.warmUp]): late-mounted views (preview cells under a route)
@@ -233,6 +238,7 @@ class _EcsSceneViewState extends State<EcsSceneView> {
         _scene = scene;
         _ready = true;
       });
+      widget.onSceneReady?.call(scene, _camera);
       // The capture controller mirrors THIS view (shared camera) from
       // the first ready frame; dispose detaches it again.
       widget.frameCapture?.attach(scene: scene, camera: _camera);

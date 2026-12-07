@@ -14,6 +14,10 @@ skills carry the API correctness.
 
 For a complete interactive explainer, graph, simulation, or linked chart/scene,
 compose with [ecsly-visualization](/Users/antonio/.codex/skills/ecsly-visualization/SKILL.md).
+
+For Blender-inspired agent tooling, invariants, checkpoints, capture, GLTF import,
+and golden-image comparison, use the `blender-compat` skill and the
+`ecsly_flutter_scene_core` / `ecsly_flutter_scene_tools` packages.
 That skill owns the Flutter shell, ECS actions/selectors, state, overlays and
 deterministic toolkit/CDP verification. Keep this skill focused on model craft.
 

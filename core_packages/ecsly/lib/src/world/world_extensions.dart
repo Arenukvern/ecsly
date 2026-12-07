@@ -400,6 +400,7 @@ extension WorldFlushX on World {
     systems.clear();
     commandQueue.clear();
     queryCache.clear();
+    clearQueryTemplates();
     // Note: Entities and components are managed via archetypes.
     // Clearing archetypes would require iterating all archetypes,
     // which is expensive. Consider clearing specific archetypes if needed.

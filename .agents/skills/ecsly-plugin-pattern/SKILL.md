@@ -18,6 +18,8 @@ Seen in the wild (study these before inventing variants):
 | `ecsly_world_sync` | projection + component deltas | session-core `DeltaReplica` seam | `FakeMeshPair` + real `MeshTransport` radio (ADR 0004) |
 | `ecsly_world_sync_bridge` | capture diff + session schedule | session-core wire/planner/policy + `MeshTransport` | `WorldSyncSession` wiring (no bespoke wire/driver — that lives in `universal_storage_convergence_session`, dfp ADR 0063) |
 | `ecsly_serialization` | snapshot model + codecs | (de)serialization boundaries | JSON object codecs |
+| `ecsly_flutter_scene_core` | scene graph, invariants, golden helpers | `SceneAdapter` | app-owned renderers and `FlutterSceneAdapter` |
+| `ecsly_flutter_scene_tools` | Blender-inspired agent tools | `SceneAdapter` + `AgentCallEntry` | MCP/VM-service tool registration |
 
 ## Rules (with the reasons)
 

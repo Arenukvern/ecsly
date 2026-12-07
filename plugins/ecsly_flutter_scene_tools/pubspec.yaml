@@ -1,0 +1,40 @@
+name: ecsly_flutter_scene_tools
+description: >-
+  Blender-inspired agent tooling for ecsly worlds rendered through a
+  swappable 3D backend (flutter_scene by default). Exposes scene graph,
+  transforms, camera, materials, render stats, screenshots, invariants,
+  checkpoints and GLTF-oriented import/export through typed AgentCallEntry
+  tools.
+version: 0.1.0
+homepage: https://github.com/Arenukvern/ecsly/tree/main/plugins/ecsly_flutter_scene_tools
+repository: https://github.com/Arenukvern/ecsly
+issue_tracker: https://github.com/Arenukvern/ecsly/issues
+license: MIT
+topics:
+  - ecs
+  - flutter
+  - scene
+  - scene-3d
+  - agent-tools
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+  flutter: ">=3.47.0"
+
+resolution: workspace
+
+dependencies:
+  ecsly: ^1.0.0
+  ecsly_flutter: ^0.1.1
+  ecsly_flutter_scene: ^0.2.1
+  ecsly_flutter_scene_core: ^0.1.0
+  flutter:
+    sdk: flutter
+  flutter_scene: ^0.24.3
+  mcp_toolkit: ^7.2.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.1.0
+  xsoulspace_lints: ^0.1.2

@@ -1,0 +1,28 @@
+name: ecsly_flutter_scene_core
+description: >-
+  MCP-free Blender-inspired scene graph, adapter seam, invariants and golden
+  image helpers for ecsly worlds rendered through a swappable 3D backend.
+version: 0.1.0
+homepage: https://github.com/Arenukvern/ecsly/tree/main/plugins/ecsly_flutter_scene_core
+repository: https://github.com/Arenukvern/ecsly
+issue_tracker: https://github.com/Arenukvern/ecsly/issues
+license: MIT
+topics:
+  - ecs
+  - flutter
+  - scene
+  - scene-3d
+
+environment:
+  sdk: ">=3.14.0 <4.0.0"
+
+resolution: workspace
+
+dependencies:
+  vector_math: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  lints: ^6.1.0
+  xsoulspace_lints: ^0.1.2

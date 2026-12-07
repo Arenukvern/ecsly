@@ -1135,12 +1135,44 @@ class RequiredQuery {
 }
 
 /// Internal iterable for a single-component query using Column abstraction.
+/// Counts live rows in [archetypes] without allocating a [WorldEntity] and an
+/// [EntityLocation] per row. Used by the non-filtered query iterables to give
+/// [Iterable.length] the same value as a full iteration at a fraction of the
+/// allocation cost.
+int _countLiveQueryRows(
+  List<Archetype> archetypes,
+  World world,
+  List<ComponentId> required,
+) {
+  final manager = world.entities;
+  var total = 0;
+  for (final archetype in archetypes) {
+    var columnsPresent = true;
+    for (final id in required) {
+      if (archetype.getColumn(id) == null) {
+        columnsPresent = false;
+        break;
+      }
+    }
+    if (!columnsPresent) continue;
+    final entities = archetype.entities;
+    for (var row = 0; row < entities.length; row++) {
+      if (manager.isAlive(entities[row])) total++;
+    }
+  }
+  return total;
+}
+
 class _QueryIterable1<T extends Component>
     extends IterableBase<(WorldEntity, T)> {
   _QueryIterable1(this.archetypes, this.componentId, this.world);
   final List<Archetype> archetypes;
   final ComponentId componentId;
   final World world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        archetypes, world, [componentId]);
 
   @override
   Iterator<(WorldEntity, T)> get iterator =>
@@ -1177,6 +1209,10 @@ class _QueryIterable2<T1 extends Component, T2 extends Component>
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2]);
+
+  @override
   Iterator<(WorldEntity, T1, T2)> get iterator =>
       _QueryIterator2<T1, T2>(_archetypes, _id1, _id2, _world);
 }
@@ -1200,6 +1236,10 @@ class _QueryIterable3<
   final ComponentId _id2;
   final ComponentId _id3;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3]);
 
   @override
   Iterator<(WorldEntity, T1, T2, T3)> get iterator =>
@@ -1228,6 +1268,10 @@ class _QueryIterable4<
   final ComponentId _id3;
   final ComponentId _id4;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3, _id4]);
 
   @override
   Iterator<(WorldEntity, T1, T2, T3, T4)> get iterator =>
@@ -1268,6 +1312,10 @@ class _QueryIterable5<
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3, _id4, _id5]);
+
+  @override
   Iterator<(WorldEntity, T1, T2, T3, T4, T5)> get iterator =>
       _QueryIterator5<T1, T2, T3, T4, T5>(
         _archetypes,
@@ -1305,6 +1353,10 @@ class _QueryIterable6<
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3, _id4, _id5, _id6]);
+
+  @override
   Iterator<(WorldEntity, T1, T2, T3, T4, T5, T6)> get iterator =>
       _QueryIterator6<T1, T2, T3, T4, T5, T6>(
         _archetypes,
@@ -1327,6 +1379,10 @@ class _QueryIterableExt1<TComp extends Component, TExt>
   final List<Archetype> _archetypes;
   final ComponentId _id1;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1]);
 
   @override
   Iterator<(WorldEntityExtension, TExt)> get iterator =>
@@ -1373,6 +1429,10 @@ class _QueryIterableExt2<
   final ComponentId _id1;
   final ComponentId _id2;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2]);
 
   @override
   Iterator<(WorldEntityExtension, TExt, T2Ext)> get iterator =>
@@ -1455,6 +1515,10 @@ class _QueryIterableExt3<
   final ComponentId _id2;
   final ComponentId _id3;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3]);
 
   @override
   Iterator<(WorldEntityExtension, TExt, T2Ext, T3Ext)> get iterator =>
@@ -1547,6 +1611,10 @@ class _QueryIterableExt4<
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3, _id4]);
+
+  @override
   Iterator<(WorldEntityExtension, TExt, T2Ext, T3Ext, T4Ext)> get iterator =>
       _QueryIteratorExt4<
         TComp,
@@ -1569,6 +1637,10 @@ class _QueryIterableMut1<T1 extends Component>
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_componentId]);
+
+  @override
   Iterator<(WorldEntityMut, T1)> get iterator =>
       _QueryIteratorMut1<T1>(_archetypes, _componentId, _world);
 }
@@ -1581,6 +1653,10 @@ class _QueryIterableMut2<T1 extends Component, T2 extends Component>
   final ComponentId _id1;
   final ComponentId _id2;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2]);
 
   @override
   Iterator<(WorldEntityMut, T1, T2)> get iterator =>
@@ -1606,6 +1682,10 @@ class _QueryIterableMut3<
   final ComponentId _id2;
   final ComponentId _id3;
   final World _world;
+
+  @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3]);
 
   @override
   Iterator<(WorldEntityMut, T1, T2, T3)> get iterator =>
@@ -1636,6 +1716,10 @@ class _QueryIterableMut4<
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2, _id3, _id4]);
+
+  @override
   Iterator<(WorldEntityMut, T1, T2, T3, T4)> get iterator =>
       _QueryIteratorMut4<T1, T2, T3, T4>(
         _archetypes,
@@ -1664,6 +1748,10 @@ class _QueryIterableRawExt2<
   final World _world;
 
   @override
+  int get length => _countLiveQueryRows(
+        _archetypes, _world, [_id1, _id2]);
+
+  @override
   Iterator<(Entity, TExt, T2Ext)> get iterator =>
       _QueryIteratorRawExt2<TComp, TExt, T2Comp, T2Ext>(
         _archetypes,
@@ -1682,8 +1770,13 @@ class _QueryIterator1<T1 extends Component>
   final ComponentId _id1;
   final World _world;
 
-  // Cached factory for performance optimization
+  // Cached factory and column for the current archetype. Column lookup used to
+  // run on every row even though the archetype (and its columns) are stable for
+  // the whole run; the structural version guards against a flush mid-iteration.
   ComponentFacadeFactory? _cachedFactory;
+  DataColumn? _column1;
+  late List<Entity> _rowEntities;
+  int _cachedStructuralVersion = -1;
 
   int _archetypeIndex = 0;
   int _entityIndex = 0;
@@ -1702,22 +1795,27 @@ class _QueryIterator1<T1 extends Component>
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-
-      if (column1 != null && _entityIndex < column1.length) {
-        // Cache factory when entering new archetype
-        if (_archetypeIndex != _lastInitializedArchetypeIndex) {
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastInitializedArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _rowEntities = archetype.entities;
+        final column = _column1;
+        if (column != null) {
           _cachedFactory = _world.components.componentFacadeRegistry.getFactory(
             _id1,
           );
           // Re-fetch factory after initializeColumn in case it was auto-generated for ObjectColumn
           _cachedFactory = _world.components.componentFacadeRegistry
-              .initializeColumn(_id1, column1);
-
-          _lastInitializedArchetypeIndex = _archetypeIndex;
+              .initializeColumn(_id1, column);
         }
+        _lastInitializedArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
 
-        final entity = archetype.entities[_entityIndex];
+      if (column1 != null && _entityIndex < column1.length) {
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -1829,8 +1927,11 @@ class _QueryIterator2<T1 extends Component, T2 extends Component>
   final ComponentId _id2;
   final World _world;
 
-  // Cached factories for performance optimization
+  // Cached factories/columns for the current archetype; see _QueryIterator1.
   ComponentFacadeFactory? _cachedFactory1, _cachedFactory2;
+  DataColumn? _column1, _column2;
+  late List<Entity> _rowEntities;
+  int _cachedStructuralVersion = -1;
 
   int _archetypeIndex = 0;
   int _entityIndex = 0;
@@ -1849,29 +1950,37 @@ class _QueryIterator2<T1 extends Component, T2 extends Component>
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastInitializedArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _rowEntities = archetype.entities;
+        final column1 = _column1;
+        final column2 = _column2;
+        if (column1 != null) {
+          _cachedFactory1 = _world.components.componentFacadeRegistry
+              .getFactory(_id1);
+          _cachedFactory1 = _world.components.componentFacadeRegistry
+              .initializeColumn(_id1, column1);
+        }
+        if (column2 != null) {
+          _cachedFactory2 = _world.components.componentFacadeRegistry
+              .getFactory(_id2);
+          _cachedFactory2 = _world.components.componentFacadeRegistry
+              .initializeColumn(_id2, column2);
+        }
+        _lastInitializedArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
 
       if (column1 != null &&
           column2 != null &&
           _entityIndex < column1.length &&
           _entityIndex < column2.length) {
-        // Cache factories when entering new archetype
-        if (_archetypeIndex != _lastInitializedArchetypeIndex) {
-          _cachedFactory1 = _world.components.componentFacadeRegistry
-              .getFactory(_id1);
-          _cachedFactory2 = _world.components.componentFacadeRegistry
-              .getFactory(_id2);
-          // Re-fetch factories after initializeColumn in case they were auto-generated for ObjectColumn
-          _cachedFactory1 = _world.components.componentFacadeRegistry
-              .initializeColumn(_id1, column1);
-          _cachedFactory2 = _world.components.componentFacadeRegistry
-              .initializeColumn(_id2, column2);
-
-          _lastInitializedArchetypeIndex = _archetypeIndex;
-        }
-
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -1932,6 +2041,12 @@ class _QueryIterator3<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  DataColumn? _column3;
+  late List<Entity> _rowEntities;
   (WorldEntity, T1, T2, T3)? _current;
 
   @override
@@ -1946,9 +2061,19 @@ class _QueryIterator3<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
-      final column3 = archetype.getColumn(_id3);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _column3 = archetype.getColumn(_id3);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
+      final column3 = _column3;
 
       if (column1 != null &&
           column2 != null &&
@@ -1974,7 +2099,7 @@ class _QueryIterator3<
           _lastInitializedArchetypeIndex = _archetypeIndex;
         }
 
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2044,6 +2169,13 @@ class _QueryIterator4<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  DataColumn? _column3;
+  DataColumn? _column4;
+  late List<Entity> _rowEntities;
   (WorldEntity, T1, T2, T3, T4)? _current;
 
   @override
@@ -2058,10 +2190,21 @@ class _QueryIterator4<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
-      final column3 = archetype.getColumn(_id3);
-      final column4 = archetype.getColumn(_id4);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _column3 = archetype.getColumn(_id3);
+        _column4 = archetype.getColumn(_id4);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
+      final column3 = _column3;
+      final column4 = _column4;
 
       if (column1 != null &&
           column2 != null &&
@@ -2094,7 +2237,7 @@ class _QueryIterator4<
           _lastInitializedArchetypeIndex = _archetypeIndex;
         }
 
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2171,6 +2314,14 @@ class _QueryIterator5<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  DataColumn? _column3;
+  DataColumn? _column4;
+  DataColumn? _column5;
+  late List<Entity> _rowEntities;
   (WorldEntity, T1, T2, T3, T4, T5)? _current;
 
   @override
@@ -2185,11 +2336,23 @@ class _QueryIterator5<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
-      final column3 = archetype.getColumn(_id3);
-      final column4 = archetype.getColumn(_id4);
-      final column5 = archetype.getColumn(_id5);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _column3 = archetype.getColumn(_id3);
+        _column4 = archetype.getColumn(_id4);
+        _column5 = archetype.getColumn(_id5);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
+      final column3 = _column3;
+      final column4 = _column4;
+      final column5 = _column5;
 
       if (column1 != null &&
           column2 != null &&
@@ -2228,7 +2391,7 @@ class _QueryIterator5<
           _lastInitializedArchetypeIndex = _archetypeIndex;
         }
 
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2311,6 +2474,15 @@ class _QueryIterator6<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  DataColumn? _column3;
+  DataColumn? _column4;
+  DataColumn? _column5;
+  DataColumn? _column6;
+  late List<Entity> _rowEntities;
   (WorldEntity, T1, T2, T3, T4, T5, T6)? _current;
 
   @override
@@ -2325,12 +2497,25 @@ class _QueryIterator6<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
-      final column3 = archetype.getColumn(_id3);
-      final column4 = archetype.getColumn(_id4);
-      final column5 = archetype.getColumn(_id5);
-      final column6 = archetype.getColumn(_id6);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _column3 = archetype.getColumn(_id3);
+        _column4 = archetype.getColumn(_id4);
+        _column5 = archetype.getColumn(_id5);
+        _column6 = archetype.getColumn(_id6);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
+      final column3 = _column3;
+      final column4 = _column4;
+      final column5 = _column5;
+      final column6 = _column6;
 
       if (column1 != null &&
           column2 != null &&
@@ -2376,7 +2561,7 @@ class _QueryIterator6<
           _lastInitializedArchetypeIndex = _archetypeIndex;
         }
 
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2432,8 +2617,11 @@ class _QueryIteratorExt1<TComp extends Component, TExt>
   final ComponentId _id1;
   final World _world;
 
-  // Cached factory for performance optimization
+  // Cached factory/column for the current archetype; see _QueryIterator1.
   ComponentFacadeFactory? _cachedFactory;
+  DataColumn? _column1;
+  late List<Entity> _rowEntities;
+  int _cachedStructuralVersion = -1;
 
   int _archetypeIndex = 0;
   int _entityIndex = 0;
@@ -2454,20 +2642,26 @@ class _QueryIteratorExt1<TComp extends Component, TExt>
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-
-      if (column1 != null && _entityIndex < column1.length) {
-        // Cache factory when entering new archetype
-        if (_archetypeIndex != _lastInitializedArchetypeIndex) {
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastInitializedArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _rowEntities = archetype.entities;
+        final column = _column1;
+        if (column != null) {
           _cachedFactory = _world.components.componentFacadeRegistry.getFactory(
             _id1,
           );
           _cachedFactory = _world.components.componentFacadeRegistry
-              .initializeColumn(_id1, column1);
-          _lastInitializedArchetypeIndex = _archetypeIndex;
+              .initializeColumn(_id1, column);
         }
+        _lastInitializedArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
 
-        final entity = archetype.entities[_entityIndex];
+      if (column1 != null && _entityIndex < column1.length) {
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2598,6 +2792,11 @@ class _QueryIteratorExt2<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  late List<Entity> _rowEntities;
   (WorldEntityExtension, TExt, T2Ext)? _current;
 
   @override
@@ -2614,8 +2813,17 @@ class _QueryIteratorExt2<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
 
       if (column1 != null &&
           column2 != null &&
@@ -2635,7 +2843,7 @@ class _QueryIteratorExt2<
           _lastInitializedArchetypeIndex = _archetypeIndex;
         }
 
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2788,6 +2996,12 @@ class _QueryIteratorExt3<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  DataColumn? _column3;
+  late List<Entity> _rowEntities;
   (WorldEntityExtension, TExt, T2Ext, T3Ext)? _current;
 
   @override
@@ -2804,9 +3018,19 @@ class _QueryIteratorExt3<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
-      final column3 = archetype.getColumn(_id3);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _column3 = archetype.getColumn(_id3);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
+      final column3 = _column3;
 
       if (column1 != null &&
           column2 != null &&
@@ -2814,7 +3038,7 @@ class _QueryIteratorExt3<
           _entityIndex < column1.length &&
           _entityIndex < column2.length &&
           _entityIndex < column3.length) {
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
@@ -2906,6 +3130,13 @@ class _QueryIteratorExt4<
   int _archetypeIndex = 0;
   int _entityIndex = 0;
   int _lastInitializedArchetypeIndex = -1;
+  int _lastColumnArchetypeIndex = -1;
+  int _cachedStructuralVersion = -1;
+  DataColumn? _column1;
+  DataColumn? _column2;
+  DataColumn? _column3;
+  DataColumn? _column4;
+  late List<Entity> _rowEntities;
   ComponentFacadeFactory? _cachedFactory1,
       _cachedFactory2,
       _cachedFactory3,
@@ -2926,10 +3157,21 @@ class _QueryIteratorExt4<
   bool moveNext() {
     while (_archetypeIndex < _archetypes.length) {
       final archetype = _archetypes[_archetypeIndex];
-      final column1 = archetype.getColumn(_id1);
-      final column2 = archetype.getColumn(_id2);
-      final column3 = archetype.getColumn(_id3);
-      final column4 = archetype.getColumn(_id4);
+      final structuralVersion = _world.archetypes.structuralVersion;
+      if (_archetypeIndex != _lastColumnArchetypeIndex ||
+          _cachedStructuralVersion != structuralVersion) {
+        _column1 = archetype.getColumn(_id1);
+        _column2 = archetype.getColumn(_id2);
+        _column3 = archetype.getColumn(_id3);
+        _column4 = archetype.getColumn(_id4);
+        _rowEntities = archetype.entities;
+        _lastColumnArchetypeIndex = _archetypeIndex;
+        _cachedStructuralVersion = structuralVersion;
+      }
+      final column1 = _column1;
+      final column2 = _column2;
+      final column3 = _column3;
+      final column4 = _column4;
 
       if (column1 != null &&
           column2 != null &&
@@ -2939,7 +3181,7 @@ class _QueryIteratorExt4<
           _entityIndex < column2.length &&
           _entityIndex < column3.length &&
           _entityIndex < column4.length) {
-        final entity = archetype.entities[_entityIndex];
+        final entity = _rowEntities[_entityIndex];
         if (!_world.entities.isAlive(entity)) {
           _entityIndex++;
           continue;
