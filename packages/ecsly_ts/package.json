@@ -1,0 +1,41 @@
+{
+  "name": "@ecsly-ts/core",
+  "version": "0.1.0",
+  "description": "Lightweight TypeScript ECS core extracted from TarelkaCook and inspired by ecsly.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./sim": {
+      "types": "./dist/sim/index.d.ts",
+      "import": "./dist/sim/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "rm -rf dist",
+    "build": "tsc -p tsconfig.json",
+    "prepare": "pnpm run build",
+    "test": "vitest run",
+    "check": "pnpm run clean && pnpm run build && pnpm run test"
+  },
+  "keywords": [
+    "ecs",
+    "typescript",
+    "game-development",
+    "simulation"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "devDependencies": {
+    "typescript": "^5.7.0",
+    "vitest": "^4.1.9"
+  }
+}
