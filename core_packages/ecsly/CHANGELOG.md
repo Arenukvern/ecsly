@@ -9,12 +9,12 @@
   template keyed by the component-id set instead of allocating a fresh query,
   mask, plan map and scratch list on every call. `World.clear()` evicts the
   templates. Iterables hold archetypes, not the query, so sharing is safe.
-  
+
   Query iterators hoist column lookups and entity-list reads out of the per-row
   loop, guarded by `archetypes.structuralVersion` so a flush mid-iteration still
   rebinds them. Typed facade factories are still restored per row because nested
   queries can rebind the shared column.
-  
+
   `Iterable.length` on non-filtered query results now counts live rows directly
   instead of materialising a `WorldEntity` and `EntityLocation` per row. Filtered
   (`Where`) iterables are unchanged. `benchmark/hot_paths.dart` and
@@ -226,4 +226,3 @@ First stable release. The API surface is unchanged from `ecsly` 0.1.0-dev.14; th
   ECS ecosystem, including [Bevy](https://bevyengine.org/) and
   [EnTT](https://github.com/skypjack/entt), and many other developers who
   advanced data-oriented architecture in game and simulation tooling.
-
