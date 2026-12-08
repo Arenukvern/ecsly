@@ -1,4 +1,4 @@
-# ecsly-ts-core
+# @ecsly/core
 
 Lightweight TypeScript ECS core extracted from TarelkaCook's archived engine
 and evolved toward the reusable `ecsly` semantics that matter for JS/TS:
@@ -6,7 +6,14 @@ headless worlds, typed columns, deferred structural commands, explicit flush,
 resources, event channels, deterministic schedules, and plugins.
 
 This package intentionally excludes renderer, sync, editor, routing, and
-TarelkaCook content systems.
+TarelkaCook content systems. It is a sibling of the Dart
+[`ecsly`](https://pub.dev/packages/ecsly) engine: shared concepts, separate
+runtime, no cross-language imports.
+
+```sh
+npm install @ecsly/core
+# or: pnpm add @ecsly/core
+```
 
 ```ts
 import {
@@ -15,7 +22,7 @@ import {
   defineObjectComponent,
   defineTagComponent,
   queryIter,
-} from "@ecsly-ts/core";
+} from "@ecsly/core";
 
 const Position = defineComponent("Position", { x: "f32", y: "f32" });
 const Name = defineObjectComponent<string>("Name");

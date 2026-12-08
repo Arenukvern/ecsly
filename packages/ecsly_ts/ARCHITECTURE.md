@@ -1,4 +1,4 @@
-# `@ecsly-ts/core` architecture
+# `@ecsly/core` architecture
 
 TypeScript sibling to Dart `core_packages/ecsly`: archetype `World`, `Schedule`,
 resources, plugins, events, and structural `CommandQueue` + `flush()`.
@@ -12,7 +12,7 @@ resources, plugins, events, and structural `CommandQueue` + `flush()`.
 
 Never mix closure commands into replay bytes.
 
-## Sim primitives (`@ecsly-ts/core/sim`)
+## Sim primitives (`@ecsly/core/sim`)
 
 Shared mechanism: `Prng`, spatial hashes, pure `applyDv*` / `taper`, `PublicationHost`.
 Game policy (balance tables, slice names) stays in the consumer repo.

@@ -7,8 +7,14 @@
     "node": ">=20"
   },
   "scripts": {
-    "build": "pnpm -r --filter '@ecsly-ts/*' run build",
-    "test": "pnpm -r --filter '@ecsly-ts/*' run test",
-    "check": "pnpm -r --filter '@ecsly-ts/*' run check"
+    "build": "pnpm -r --filter '@ecsly/*' run build",
+    "test": "pnpm -r --filter '@ecsly/*' run test",
+    "check": "pnpm -r --filter '@ecsly/*' run check",
+    "changeset": "changeset",
+    "version-packages": "changeset version",
+    "release": "changeset publish"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^3.1.0"
   }
 }

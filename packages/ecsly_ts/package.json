@@ -1,7 +1,7 @@
 {
-  "name": "@ecsly-ts/core",
+  "name": "@ecsly/core",
   "version": "0.1.0",
-  "description": "Lightweight TypeScript ECS core extracted from TarelkaCook and inspired by ecsly.",
+  "description": "Lightweight TypeScript ECS core sibling to the Dart ecsly engine: worlds, typed columns, commands, resources, events, schedules, and sim primitives.",
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -17,23 +17,44 @@
   },
   "files": [
     "dist",
-    "README.md"
+    "README.md",
+    "ARCHITECTURE.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "LICENSE-MIT",
+    "LICENSE-APACHE"
   ],
   "scripts": {
     "clean": "rm -rf dist",
     "build": "tsc -p tsconfig.json",
-    "prepare": "pnpm run build",
+    "prepack": "pnpm run build",
     "test": "vitest run",
     "check": "pnpm run clean && pnpm run build && pnpm run test"
   },
   "keywords": [
     "ecs",
+    "entity-component-system",
     "typescript",
     "game-development",
     "simulation"
   ],
-  "license": "SEE LICENSE IN LICENSE",
-  "private": true,
+  "license": "MIT OR Apache-2.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Arenukvern/ecsly.git",
+    "directory": "packages/ecsly_ts"
+  },
+  "homepage": "https://github.com/Arenukvern/ecsly/tree/main/packages/ecsly_ts",
+  "bugs": {
+    "url": "https://github.com/Arenukvern/ecsly/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
   "devDependencies": {
     "typescript": "^5.7.0",
     "vitest": "^4.1.9"
