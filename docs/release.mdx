@@ -1,7 +1,9 @@
 # Release Automation
 
 This repo uses [dart_changesets](https://github.com/Arenukvern/dart_changesets)
-for independent Dart package releases.
+for independent Dart package releases and
+[Changesets](https://changesets.dev) for the TypeScript sibling package on npm.
+The two release trains run side by side; neither replaces the other.
 
 Release configuration lives in:
 
@@ -105,3 +107,35 @@ separate write-capable machine user token. The dart_changesets version PR is
 labeled automatically by the finish workflow; trusted same-repo `codex/` PRs
 still need an explicit `agent-auto-approve` label. Approval fires only when
 Release validation is green.
+
+## TypeScript package (`@ecsly/core`)
+
+The TypeScript sibling at `packages/ecsly_ts` releases to npm through
+Changesets, in parallel with the Dart train:
+
+| Train | Intent folder | Version PR | Workflow |
+| --- | --- | --- | --- |
+| Dart (pub.dev) | `.changesets/` | `changesets/version-packages` | `dart_changesets.yml` |
+| TypeScript (npm) | `.changeset/` | `changeset-release/main` | `npm_changesets.yml` |
+
+The folders differ by one letter on purpose; each README explains which train
+owns it. Daily loop:
+
+```sh
+pnpm install
+pnpm changeset          # write an intent for @ecsly/core
+pnpm run check          # build + test the TypeScript packages
+```
+
+On `main`, `npm_changesets.yml` opens or updates its own
+`chore: version npm packages` PR. Merging it bumps
+`packages/ecsly_ts/package.json`, writes `packages/ecsly_ts/CHANGELOG.md`, and
+publishes every version that is not on npm yet. npm tags use the Changesets
+form `@ecsly/core@<version>`, which does not match the Dart `*-v*` tag
+pattern, so the two publish workflows cannot trigger each other.
+
+Publishing uses npm trusted publishing (OIDC) from the
+`Arenukvern/ecsly` repo and the `npm_changesets.yml` workflow, with
+`NPM_TOKEN` as an optional fallback secret. Bootstrap for a brand-new package:
+publish the first version once with a token (or manually), then configure the
+trusted publisher on the package settings page at npmjs.com.

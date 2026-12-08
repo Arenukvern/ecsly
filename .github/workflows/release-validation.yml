@@ -73,3 +73,24 @@ jobs:
 
       - name: Publish dry-run all packages
         run: dart tool/release/pub_package.dart --all --skip-existing
+
+  typescript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 11.3.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build and test TypeScript packages
+        run: pnpm run check

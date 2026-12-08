@@ -1,6 +1,6 @@
-# `@ecsly-ts/core` architecture
+# `@ecsly/core` architecture
 
-`@ecsly-ts/core` is the TypeScript **sibling** of Dart `core_packages/ecsly`: same
+`@ecsly/core` is the TypeScript **sibling** of Dart `core_packages/ecsly`: same
 ECS vocabulary (World, components, queries, resources, schedules, deferred
 structure), different runtime and performance envelope. See
 [ADR 0008](../../../docs/decisions/0008_typescript_core_sibling_package.md).
@@ -9,14 +9,14 @@ structure), different runtime and performance envelope. See
 
 | Surface | Import | Role |
 |--------|--------|------|
-| Main ECS shell | `@ecsly-ts/core` | `World`, `CommandQueue`, `Schedule`, plugins |
-| Simulation helpers | `@ecsly-ts/core/sim` | Headless math/sim primitives shared with Beltway |
+| Main ECS shell | `@ecsly/core` | `World`, `CommandQueue`, `Schedule`, plugins |
+| Simulation helpers | `@ecsly/core/sim` | Headless math/sim primitives shared with Beltway |
 
-The root entry re-exports `sim` as a namespace (`import { sim } from "@ecsly-ts/core"`).
+The root entry re-exports `sim` as a namespace (`import { sim } from "@ecsly/core"`).
 Prefer the **`./sim` subpath** when tree-shaking or depending only on helpers:
 
 ```ts
-import { SpatialHash, Prng } from "@ecsly-ts/core/sim";
+import { SpatialHash, Prng } from "@ecsly/core/sim";
 ```
 
 `package.json` maps `"./sim"` to `dist/sim/index.js` and types.
@@ -58,13 +58,13 @@ Beltway’s hot path keeps **`SwarmWorld`** as SoA owner and records **numeric**
 `engine/beltwayShell.ts`) wires `emitCommand` into that queue; replay stays on
 kinds, not on `CommandQueue` callbacks.
 
-| Concern | `@ecsly-ts/core` | Beltway Swarm |
+| Concern | `@ecsly/core` | Beltway Swarm |
 |--------|------------------|---------------|
 | Structural spawn/despawn/insert | `CommandQueue` + `flush()` | Optional hybrid shell + `flush()` for archetype shell |
 | Gameplay / sim opcodes | Not in package | `CmdKind` + replay buffer |
 | Data layout | Archetype `World` (TS) | SoA `SwarmWorld` |
 
-Consumers such as Beltway should treat **`@ecsly-ts/core` as the schedule/resources
+Consumers such as Beltway should treat **`@ecsly/core` as the schedule/resources
 shell** and keep **CmdKind + SoA** on the swarm side unless a phased migration
 explicitly moves a subsystem (see `swarm/.cursor/plans/beltway_ecsly_engine.plan.md`).
 
@@ -86,4 +86,4 @@ modules (e.g. spatial hashes), not a common binary.
 
 - **ecsly repo** — owns the package and ADRs under `docs/decisions/`.
 - **Beltway (`swarm`)** — `link:` / workspace dependency; hybrid engine plan.
-- **TarelkaCook** — `workspace:*` on `@ecsly-ts/core` (replaces vendored copy).
+- **TarelkaCook** — `workspace:*` on `@ecsly/core` (replaces vendored copy).
