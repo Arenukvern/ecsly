@@ -1,6 +1,6 @@
 {
   "name": "@ecsly/core",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Lightweight TypeScript ECS core sibling to the Dart ecsly engine: worlds, typed columns, commands, resources, events, schedules, and sim primitives.",
   "type": "module",
   "main": "./dist/index.js",
