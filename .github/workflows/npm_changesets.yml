@@ -61,7 +61,7 @@ jobs:
       # 0.1.0 once with a granular token (`NPM_TOKEN`) or manually, then add
       # the trusted publisher (repo Arenukvern/ecsly, workflow
       # npm_changesets.yml) on the package settings page.
-      - uses: changesets/action@v1
+      - uses: changesets/action@v2
         with:
           version-script: pnpm run version-packages
           publish-script: pnpm run release
